@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MLV7LYGXP6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MLV7LYGXP6');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="外貨建て資産を円で見た成績は、ドル建ての騰落率×為替の変化。S&amp;P500の2003〜2025年を年ごとに分けると、為替が押し上げた年は11年、押し下げた年は12年。2007年と2010年は、ドル建てがプラスでも円建てはマイナスだった。">
+<title>為替と投資｜円建ての成績を、「株」と「為替」に分けて読む - みんなでFIRE</title>
+<!-- icons -->
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!-- /icons -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Noto Sans JP', 'Inter', sans-serif;
+    color: #111827;
+    background: #fff;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  ul, ol { list-style: none; }
+
+  /* ===== Utilities ===== */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .container-sm { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+  .grad-text {
+    background: linear-gradient(135deg, #ff3d6e 0%, #ff1f5a 50%, #d61f4a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  .logo-text .grad-text {
+    background: linear-gradient(90deg, #e91e63 0%, #9c27b0 60%, #6a1b9a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    font-weight: 900;
+  }
+  .eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    color: #ec4899;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  /* ===== Nav ===== */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #fff;
+    border-bottom: 1px solid #f3f4f6;
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo { display: flex; align-items: center; gap: 8px; }
+  .logo-icon {
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-icon svg { width: 100%; height: 100%; }
+  .logo-text { font-weight: 700; font-size: 17px; white-space: nowrap; }
+  .nav-links { display: flex; gap: 32px; font-size: 14px; font-weight: 500; }
+  .nav-links a { color: #374151; transition: color 0.2s; }
+  .nav-links a:hover { color: #ec4899; }
+  .nav-actions { display: flex; gap: 12px; align-items: center; }
+  .login { font-size: 14px; font-weight: 600; }
+  .btn-primary {
+    padding: 10px 18px;
+    background: #111827;
+    color: #fff;
+    border-radius: 9999px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: #1f2937; }
+
+  /* ===== Doc Hero ===== */
+  .doc-hero {
+    padding: 80px 0 32px;
+    background: #fff;
+    border-bottom: 1px solid #f3f4f6;
+  }
+  .doc-hero .eyebrow {
+    font-size: 11px;
+    color: #9ca3af;
+    letter-spacing: 0.16em;
+    margin-bottom: 12px;
+  }
+  .doc-hero h1 {
+    font-family: 'Inter', 'Noto Sans JP', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: #111827;
+    margin-bottom: 12px;
+  }
+  .doc-hero p.subtitle {
+    font-size: 14px;
+    color: #6b7280;
+  }
+
+  /* ===== Doc Body ===== */
+  .doc-body {
+    padding: 48px 0 120px;
+  }
+  .doc-meta {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 48px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #f3f4f6;
+  }
+  .doc-meta div { margin-bottom: 2px; }
+  .doc-meta div:last-child { margin-bottom: 0; }
+  .doc-meta b { color: #374151; font-weight: 600; margin-right: 4px; }
+  .doc-body h2 {
+    font-family: 'Inter', 'Noto Sans JP', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #111827;
+    margin: 48px 0 16px;
+  }
+  .doc-body h2:first-of-type { margin-top: 0; }
+  .doc-body h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+    margin: 28px 0 10px;
+  }
+  .doc-body p {
+    font-size: 14px;
+    color: #374151;
+    line-height: 1.85;
+    margin-bottom: 14px;
+  }
+  .doc-body p b { color: #111827; font-weight: 700; }
+  .doc-body ol {
+    margin: 12px 0 20px;
+    padding-left: 24px;
+    list-style: decimal;
+  }
+  .doc-body ol > li {
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.85;
+    color: #374151;
+    padding-left: 4px;
+  }
+  .doc-body ol > li::marker {
+    color: #6b7280;
+    font-weight: 500;
+  }
+  .doc-body ul {
+    margin: 6px 0 14px;
+    padding-left: 0;
+  }
+  .doc-body ul li {
+    position: relative;
+    padding-left: 16px;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #4b5563;
+    line-height: 1.75;
+  }
+  .doc-body ul li::before {
+    content: '・';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #9ca3af;
+  }
+  .doc-body ul.sub-list {
+    margin-left: 24px;
+  }
+
+  /* ===== Table ===== */
+  .doc-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 32px;
+    font-size: 13px;
+  }
+  .doc-table thead th {
+    padding: 10px 16px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    color: #6b7280;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-bottom: 1px solid #e5e7eb;
+    background: #fff;
+  }
+  .doc-table tbody td {
+    padding: 14px 16px;
+    font-size: 13px;
+    color: #374151;
+    line-height: 1.75;
+    border-bottom: 1px solid #f3f4f6;
+    vertical-align: top;
+  }
+  .doc-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  .doc-table tbody td:first-child {
+    width: 30%;
+    font-weight: 600;
+    color: #111827;
+    padding-right: 24px;
+  }
+  .doc-table tbody td b {
+    font-weight: 600;
+    color: #111827;
+  }
+
+  /* ===== Related Links ===== */
+  .related-links {
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid #f3f4f6;
+  }
+  .related-links h3 {
+    font-size: 11px;
+    font-weight: 600;
+    color: #9ca3af;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .related-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 28px;
+  }
+  .related-grid a {
+    font-size: 14px;
+    color: #374151;
+    transition: color 0.2s;
+  }
+  .related-grid a:hover {
+    color: #ec4899;
+  }
+
+  /* ===== Footer ===== */
+  .footer {
+    background: #fff;
+    border-top: 1px solid #f3f4f6;
+    padding: 64px 0 32px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; }
+  .footer-brand p { font-size: 11px; color: #6b7280; line-height: 1.7; margin-top: 12px; }
+  .footer-col .footer-head { font-size: 10px; color: #9ca3af; font-weight: 700; letter-spacing: 0.2em; margin-bottom: 12px; }
+  .footer-col ul li { font-size: 12px; color: #4b5563; margin-bottom: 8px; }
+  .footer-col ul li a:hover { color: #ec4899; }
+  .footer-bottom {
+    max-width: 1200px; margin: 48px auto 0; padding: 24px 24px 0;
+    border-top: 1px solid #f3f4f6; display: flex; justify-content: space-between;
+    font-size: 11px; color: #9ca3af;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .doc-hero h1 { font-size: 28px; }
+    .doc-body h2 { font-size: 17px; }
+    .nav-links { display: none; }
+    .related-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-bottom { flex-direction: column; gap: 8px; }
+  }
+
+  /* ===== Article ===== */
+  .art-hero { padding: 72px 0 28px; border-bottom: 1px solid #f3f4f6; }
+  .art-hero .eyebrow { font-size: 11px; color: #ec4899; letter-spacing: 0.16em; margin-bottom: 12px; }
+  .art-hero h1 { font-family: 'Inter','Noto Sans JP',sans-serif; font-size: 34px; font-weight: 900; line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 12px; }
+  .art-hero .subtitle { font-size: 15px; color: #6b7280; line-height: 1.7; }
+  .art-meta { margin-top: 18px; font-size: 12px; color: #9ca3af; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .art-meta b { color: #6b7280; font-weight: 600; }
+  .art-note { margin-top: 20px; padding: 14px 16px; background: #fdf2f8; border-radius: 12px; font-size: 12.5px; color: #6b7280; line-height: 1.8; }
+  .art-note b { color: #be185d; }
+  .art-summary { background: #f9fafb; border-radius: 16px; padding: 22px 24px; margin: 8px 0 8px; }
+  .art-summary h2 { margin: 0 0 12px !important; font-size: 15px !important; }
+  .art-summary ul li { font-size: 14.5px; color: #374151; }
+  .doc-body.art h2 { margin-top: 44px; }
+  .doc-body.art h2:first-of-type { margin-top: 28px; }
+  .doc-body.art p { font-size: 15px; line-height: 1.95; }
+  .doc-body.art ul li { font-size: 14.5px; }
+  .tbl-wrap { overflow-x: auto; margin: 16px 0 24px; -webkit-overflow-scrolling: touch; }
+  .art-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 520px; }
+  .art-table th { text-align: left; font-size: 11px; color: #6b7280; font-weight: 700; letter-spacing: .04em; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; white-space: nowrap; }
+  .art-table td { padding: 12px; border-bottom: 1px solid #f3f4f6; vertical-align: top; line-height: 1.7; color: #374151; }
+  .art-table td:first-child { font-weight: 700; color: #111827; }
+  .art-table td.num { text-align: right; font-family: 'Inter',sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .art-table.ms td:first-child { min-width: 150px; }
+  .art-fig { font-size: 12px; color: #9ca3af; margin-top: -10px; }
+  .fig { margin: 26px 0 32px; padding: 18px 18px 14px; background: #fff; border: 1px solid #f3f4f6; border-radius: 16px; box-shadow: 0 8px 24px rgba(17,24,39,.04); }
+  .fig-title { font-size: 13.5px; font-weight: 800; color: #111827; margin-bottom: 10px; line-height: 1.5; }
+  .fig svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .fig svg text { font-family: 'Noto Sans JP','Inter',sans-serif; }
+  .fig figcaption { font-size: 11.5px; color: #9ca3af; line-height: 1.8; margin-top: 8px; }
+  .fig figcaption b { color: #6b7280; }
+  .fig-note { font-size: 10.5px; color: #9ca3af; margin: 2px 0 0; }
+  .art-cta { margin-top: 48px; padding: 24px; border-radius: 16px; background: linear-gradient(135deg,#fff0f5,#ffe4ec); }
+  .art-cta h3 { margin: 0 0 8px; font-size: 16px; }
+  .art-cta p { margin: 0 0 14px; font-size: 14px; }
+  .art-cta a.btn { display: inline-block; padding: 10px 18px; background: #111827; color: #fff; border-radius: 9999px; font-size: 13px; font-weight: 700; }
+  .src-list li { font-size: 13px !important; word-break: break-all; }
+  .src-list a { color: #be185d; text-decoration: underline; }
+  .art-cards { display: grid; gap: 16px; margin-top: 8px; }
+  .art-card { display: block; padding: 22px 24px; border: 1px solid #f3f4f6; border-radius: 16px; background: #fff; transition: box-shadow .2s, transform .2s; }
+  .art-card:hover { box-shadow: 0 12px 32px rgba(17,24,39,.08); transform: translateY(-2px); }
+  .art-card .tag { font-size: 10.5px; font-weight: 700; color: #ec4899; letter-spacing: .12em; }
+  .art-card h3 { margin: 6px 0 6px !important; font-size: 18px !important; line-height: 1.5; }
+  .art-card p { margin: 0 !important; font-size: 13.5px !important; color: #6b7280 !important; line-height: 1.8 !important; }
+  .doc-body ol.risk-list { list-style: none; margin: 0 0 8px; padding: 0; border-top: 1px solid #e5e7eb; }
+  .doc-body ol.risk-list > li { display: flex; gap: 12px; margin: 0; padding: 14px 0; border-bottom: 1px solid #e5e7eb; }
+  .risk-list .rn { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid #ec4899; font: 700 12px/20px 'Inter',sans-serif; text-align: center; color: #111827; }
+  .risk-list .rn0 { border-color: #d1d5db; color: #9ca3af; }
+  .doc-body.art .art-fine { margin: 32px 0 0; }
+  .doc-body.art .art-fine p { margin: 0 0 4px; font-size: 11.5px; line-height: 1.8; color: #9ca3af; }
+  .risk-list b { font-size: 15px; color: #111827; }
+  .risk-list .rr { display: block; margin-top: 1px; font-size: 11px; font-weight: 700; color: #ec4899; }
+  .risk-list p { margin: 4px 0 0 !important; font-size: 13.5px !important; line-height: 1.75 !important; color: #374151; }
+  @media (max-width: 768px) {
+    .art-hero h1 { font-size: 24px; } .art-hero { padding-top: 44px; }
+    .fig { padding: 14px 10px 12px; }
+    .fig svg text[font-size="8.5"], .fig svg text[font-size="9"], .fig svg text[font-size="9.5"], .fig svg text[font-size="10"] { font-size: 11.5px; }
+    .fig svg text[font-size="10.5"], .fig svg text[font-size="11"], .fig svg text[font-size="11.5"] { font-size: 12px; }
+    .art-table.ms { min-width: 0; }
+    .art-table.ms thead { display: none; }
+    .art-table.ms, .art-table.ms tbody, .art-table.ms tr, .art-table.ms td { display: block; width: 100%; }
+    .art-table.ms { border-top: 1px solid #e5e7eb; }
+    .art-table.ms tr { border: none; border-bottom: 1px solid #e5e7eb; border-radius: 0; padding: 14px 0 12px; margin: 0; background: none; }
+    .art-table.ms td { border: none; padding: 3px 0; min-width: 0 !important; font-size: 13.5px; line-height: 1.75; }
+    .art-table.ms td:first-child { font-size: 15px; padding-bottom: 6px; }
+    .art-table.ms td:not(:first-child)::before { content: attr(data-label); flex: 0 0 6.6em; margin-right: 10px; font-size: 11px; font-weight: 700; color: #ec4899; line-height: 1.9; }
+    .art-table.ms td:not(:first-child) { display: flex; }
+    .art-table.ms td .tv { flex: 1; min-width: 0; }
+    .art-table.ms td:not(:first-child) { padding-left: 0; }
+    .art-table.ms td.num { text-align: left; white-space: normal; font-family: inherit; }
+    .art-table:not(.ms) { min-width: 0; font-size: 12.5px; }
+    .art-table:not(.ms) th, .art-table:not(.ms) td { padding: 10px 6px; }
+    .art-table:not(.ms) td.num { white-space: normal; word-break: keep-all; font-size: 12px; }
+    .art-table:not(.ms) td:first-child { min-width: 4.6em; }
+    .tbl-wrap:has(.ms) { overflow: visible; }
+  }
+
+  .heat { margin: 14px 0 6px; }
+  .heat-row { display: grid; grid-template-columns: 44px repeat(4, 1fr); gap: 4px; margin-bottom: 4px; align-items: stretch; }
+  .heat-h { font-size: 10.5px; line-height: 1.3; color: #6b7280; font-weight: 700; text-align: center; padding: 0 0 4px; align-self: end; }
+  .heat-a { font-size: 12px; font-weight: 800; color: #111827; align-self: center; }
+  .heat-c { border-radius: 8px; padding: 11px 0; text-align: center; font-size: 15px; font-weight: 800; letter-spacing: .01em; }
+  .heat-leg { font-size: 11.5px; color: #6b7280; margin: 6px 0 0; }
+  @media (min-width: 640px) { .heat-row { grid-template-columns: 56px repeat(4, 1fr); gap: 6px; } .heat-h { font-size: 12px; } .heat-c { font-size: 17px; padding: 13px 0; } }
+  .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 18px 0 8px; }
+  .tile { background: #fff; border: 1px solid #f3e8ee; border-radius: 14px; padding: 14px 14px 12px; box-shadow: 0 4px 14px rgba(17,24,39,.04); }
+  .tile-l { font-size: 12px; font-weight: 700; color: #6b7280; line-height: 1.5; }
+  .tile-v { font-size: 26px; line-height: 1.25; font-weight: 800; color: #111827; margin: 4px 0 6px; letter-spacing: -.01em; }
+  .tile-v small { font-size: 14px; font-weight: 700; margin-left: 2px; color: #4b5563; }
+  .tile-n { font-size: 11.5px; line-height: 1.7; color: #6b7280; }
+  .rcs { display: grid; gap: 12px; margin: 18px 0 14px; }
+  .rc { background: #fff; border: 1px solid #f3e8ee; border-radius: 14px; padding: 14px 16px 12px; box-shadow: 0 4px 14px rgba(17,24,39,.04); }
+  .rc-t { font-size: 14px; font-weight: 800; color: #111827; margin-bottom: 10px; }
+  .rc-g { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 14px; }
+  .rc-l { font-size: 11px; font-weight: 700; color: #6b7280; line-height: 1.4; }
+  .rc-v { font-size: 18px; font-weight: 800; color: #111827; line-height: 1.35; letter-spacing: -.01em; }
+  .rc-s { font-size: 11.5px; color: #6b7280; line-height: 1.5; }
+  .rc-m.hl .rc-v { color: #be185d; font-size: 22px; }
+  .tiles-key { display: grid; gap: 12px; margin: 18px 0 12px; }
+  .tile.key { background: linear-gradient(135deg,#fff3f8,#fff); border: 1.5px solid #f9a8d4; padding: 18px 20px 16px; box-shadow: 0 10px 26px rgba(236,72,153,.12); }
+  .tile.key .tile-l { font-size: 13px; color: #be185d; }
+  .tile.key .tile-v { font-size: 46px; line-height: 1.15; margin: 6px 0 8px; }
+  .tile.key .tile-v small { font-size: 18px; margin-left: 4px; }
+  .tile.key .tile-n { font-size: 13px; line-height: 1.75; }
+  .tiles-sm { margin-top: 0; margin-bottom: 16px; }
+  .tiles-sm .tile { padding: 12px 14px 10px; }
+  .tiles-sm .tile-l { font-size: 11.5px; }
+  .tiles-sm .tile-v { font-size: 20px; margin: 2px 0 4px; }
+  .tiles-sm .tile-v small { font-size: 12px; }
+  .tiles-sm .tile-n { font-size: 11px; }
+  .tile-n b { color: #be185d; font-weight: 700; }
+  @media (max-width: 380px) { .tile-v { font-size: 22px; } }
+  .art-hero { padding-bottom: 18px; }
+  .art-hero .subtitle { margin-bottom: 0; }
+  .doc-body.art { padding-top: 22px; }
+  .doc-body.art .pts { margin-top: 0; }
+  .doc-body.art .pts-after { margin: 4px 0 0; }
+  .doc-body.art .pts-after .art-meta { margin: 18px 0 0; }
+  .doc-body.art .pts-after .art-tags { margin: 14px 0 0; }
+  .doc-body.art .pts-after .art-note { margin-top: 16px; }
+  .doc-body.art .pts { display: grid; gap: 12px; margin: 8px 0 8px; }
+  .doc-body.art .pts .pt { background: #fff; border: 1px solid #f3e8ee; border-left: 4px solid #ec4899; border-radius: 14px; padding: 16px 18px 14px; box-shadow: 0 6px 18px rgba(17,24,39,.05); }
+  .doc-body.art .pts .pt h3 { margin: 0 0 8px; font-size: 21px; line-height: 1.4; font-weight: 800; color: #111827; letter-spacing: -.01em; }
+  .doc-body.art .pts .pt p { margin: 0; font-size: 13.5px; line-height: 1.8; color: #4b5563; }
+  .doc-body.art .pts .pt p b { color: #111827; }
+  .art-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+  .art-tags a, .tagchip { display: inline-block; font-size: 12.5px; font-weight: 600; color: #6b7280; background: #f3f4f6; border: 1px solid #f3f4f6; border-radius: 999px; padding: 4px 12px; font-family: inherit; cursor: pointer; line-height: 1.6; }
+  .art-tags a:hover, .tagchip:hover { color: #ec4899; border-color: #fbcfe8; background: #fff; }
+  .tagchip.on { color: #fff; background: #ec4899; border-color: #ec4899; }
+  .art-card .art-tags { margin-top: 12px; }
+  .art-card .art-tags span { font-size: 12px; color: #9ca3af; font-weight: 600; }
+  .art-search { width: 100%; box-sizing: border-box; font-size: 16px; font-family: inherit; padding: 13px 16px; border: 1px solid #e5e7eb; border-radius: 12px; background: #fff; outline: none; }
+  .art-search:focus { border-color: #ec4899; box-shadow: 0 0 0 3px rgba(236,72,153,.12); }
+  .filter-label { font-size: 11px; font-weight: 700; color: #9ca3af; letter-spacing: .12em; margin: 18px 0 8px; }
+  .catchip { display: inline-block; font-size: 12.5px; font-weight: 700; color: #374151; background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 5px 12px; font-family: inherit; cursor: pointer; line-height: 1.6; }
+  .catchip:hover { border-color: #fbcfe8; color: #ec4899; }
+  .catchip.on { color: #fff; background: #111827; border-color: #111827; }
+  .tagchip.more { display: none; }
+  .tagbar.open .tagchip.more { display: inline-block; }
+  .morebtn { font-size: 12.5px; font-weight: 600; color: #ec4899; background: none; border: 0; padding: 4px 6px; cursor: pointer; font-family: inherit; }
+  .loadmore { display: block; margin: 24px auto 0; font-size: 14px; font-weight: 700; color: #374151; background: #fff; border: 1px solid #e5e7eb; border-radius: 999px; padding: 11px 28px; cursor: pointer; font-family: inherit; }
+  .loadmore:hover { border-color: #fbcfe8; color: #ec4899; }
+  .tagbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 20px; }
+  .art-count { font-size: 13px; color: #9ca3af; margin: 0 0 12px; }
+  .related-grid.col { flex-direction: column; flex-wrap: nowrap; gap: 10px; }
+  .related-grid.col a::before { content: '・'; color: #ec4899; }
+  .rel-articles + .related-links { margin-top: 32px; }
+  .art-cta .cta-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .art-cta a.btn.ghost, .art-cta span.btn.ghost { background: #fff; color: #111827; border: 1px solid #e5e7eb; }
+  .art-cta span.btn.ghost { display: inline-block; padding: 10px 18px; border-radius: 9999px; font-size: 13px; font-weight: 700; color: #6b7280; }
+  .art-sns { margin: 14px 0 0; font-size: 13px; color: #6b7280; }
+  .art-sns a { text-decoration: underline; color: inherit; }
+  .art-empty { display: none; padding: 32px 0; text-align: center; color: #9ca3af; font-size: 14px; }
+</style>
+<link rel="canonical" href="https://fire-app.jp/articles/fx-and-investing.html">
+<link rel="alternate" type="application/rss+xml" title="みんなでFIRE コラム" href="https://fire-app.jp/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="みんなでFIRE">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="為替と投資｜円建ての成績を、「株」と「為替」に分けて読む">
+<meta property="og:description" content="外貨建て資産を円で見た成績は、ドル建ての騰落率×為替の変化。S&amp;P500の2003〜2025年を年ごとに分けると、為替が押し上げた年は11年、押し下げた年は12年。2007年と2010年は、ドル建てがプラスでも円建てはマイナスだった。">
+<meta property="og:url" content="https://fire-app.jp/articles/fx-and-investing.html">
+<meta property="og:image" content="https://fire-app.jp/articles/og/fx-and-investing.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://fire-app.jp/articles/og/fx-and-investing.jpg">
+<meta name="twitter:title" content="為替と投資｜円建ての成績を、「株」と「為替」に分けて読む">
+<meta name="twitter:description" content="外貨建て資産を円で見た成績は、ドル建ての騰落率×為替の変化。S&amp;P500の2003〜2025年を年ごとに分けると、為替が押し上げた年は11年、押し下げた年は12年。2007年と2010年は、ドル建てがプラスでも円建てはマイナスだった。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "為替と投資｜円建ての成績を、「株」と「為替」に分けて読む", "description": "外貨建て資産を円で見た成績は、ドル建ての騰落率×為替の変化。S&P500の2003〜2025年を年ごとに分けると、為替が押し上げた年は11年、押し下げた年は12年。2007年と2010年は、ドル建てがプラスでも円建てはマイナスだった。", "inLanguage": "ja", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://fire-app.jp/articles/fx-and-investing.html"}, "author": {"@type": "Organization", "name": "みんなでFIRE", "url": "https://fire-app.jp/", "sameAs": ["https://x.com/FIRE_app_jp", "https://www.threads.com/@fire_app_jp"]}, "publisher": {"@type": "Organization", "name": "みんなでFIRE", "url": "https://fire-app.jp/", "sameAs": ["https://x.com/FIRE_app_jp", "https://www.threads.com/@fire_app_jp"]}, "articleSection": "基礎知識", "keywords": ["米国株", "為替", "FIRE・資産形成"], "image": ["https://fire-app.jp/articles/og/fx-and-investing.jpg"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "みんなでFIRE", "item": "https://fire-app.jp/"}, {"@type": "ListItem", "position": 2, "name": "コラム", "item": "https://fire-app.jp/articles/index.html"}, {"@type": "ListItem", "position": 3, "name": "為替と投資｜円建ての成績を、「株」と「為替」に分けて読む", "item": "https://fire-app.jp/articles/fx-and-investing.html"}]}</script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 120 143" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M55.2859 1.95262C57.8894 -0.650873 62.1105 -0.650875 64.714 1.95262C67.3175 4.55612 67.3175 8.77722 64.714 11.3807L50.5719 25.5228L60 34.9509L74.1421 20.8088C76.7456 18.2053 80.9667 18.2053 83.5702 20.8088C86.1737 23.4123 86.1737 27.6334 83.5702 30.2369L69.4281 44.379L83.5702 58.5212C96.5877 71.5386 96.5877 92.6441 83.5702 105.662C70.5527 118.679 49.4472 118.679 36.4297 105.662C23.4123 92.6441 23.4123 71.5386 36.4297 58.5212C39.0332 55.9177 43.2543 55.9177 45.8578 58.5212C48.4613 61.1247 48.4613 65.3458 45.8578 67.9493C38.0473 75.7597 38.0473 88.423 45.8578 96.2335C53.6683 104.044 66.3316 104.044 74.1421 96.2335C81.9526 88.423 81.9526 75.7597 74.1421 67.9493L41.1438 34.9509L27.0017 49.0931C8.77719 67.3175 8.77719 96.8652 27.0017 115.09C45.2261 133.314 74.7738 133.314 92.9983 115.09C111.223 96.8652 111.223 67.3175 92.9983 49.0931C90.3948 46.4896 90.3948 42.2685 92.9983 39.665C95.6018 37.0615 99.8229 37.0615 102.426 39.665C125.858 63.0964 125.858 101.086 102.426 124.518C78.9949 147.949 41.005 147.949 17.5736 124.518C-5.85789 101.086 -5.85789 63.0964 17.5736 39.665L55.2859 1.95262Z" fill="url(#logoGradPrivacy)"/>
+          <defs>
+            <linearGradient id="logoGradPrivacy" x1="-1.35284" y1="144.239" x2="79.6472" y2="-42.2614" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FF6B9D"/>
+              <stop offset="0.38" stop-color="#E91E63"/>
+              <stop offset="0.72" stop-color="#9C27B0"/>
+              <stop offset="1" stop-color="#6A1B9A"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="logo-text">みんなで<span class="grad-text">FIRE</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">トップ</a>
+      <a href="../features.html">機能紹介</a>
+      <a href="index.html" class="active">コラム</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section class="art-hero">
+  <div class="container-sm">
+    <div class="eyebrow">COLUMN · 基礎知識</div>
+    <h1>為替と投資</h1>
+    <p class="subtitle">円建ての成績を、「株」と「為替」に分けて読む</p>
+
+
+  </div>
+</section>
+
+<section class="doc-body art">
+  <div class="container-sm">
+    <div class="pts"><div class="pt"><h3>円建て＝ドル建て×為替</h3><p class="pt-d">外貨建ての資産を円で見た成績は、<b>（1＋ドル建ての騰落率）×（1＋為替の変化）−1</b>。2024年は、S&amp;P500が+23.3%、円安が+11.3%で、円建ては<b>+37.3%</b>。</p></div><div class="pt"><h3>為替の影響は、11年プラス・12年マイナス</h3><p class="pt-d">この記事の軸は、<b>「円建ての成績を、株と為替に分けて読む」</b>。2003〜2025年の23年で、為替が円建てを押し上げた年は11年、押し下げた年は12年。<b>2007年と2010年は、ドル建てがプラスでも、円建てはマイナス</b>だった。</p></div><div class="pt"><h3>20年で、ドル建て5.1倍・円建て6.9倍</h3><p class="pt-d">期間を長くすると、為替の影響は相対的に小さい。<b>20年で、ドル建て5.1倍・円建て6.9倍</b>（為替は1.35倍）。ただし、為替の変化は、<b>どの時点を起点にするか</b>で大きく変わる。</p></div></div>
+    <div class="pts-after"><div class="art-meta"><span><b>作成</b> 2026年12月9日</span><span><b>情報の時点</b> S&P500・ドル円の月次（2002〜2026年12月8日）</span></div>
+<div class="art-tags"><a href="index.html?tag=米国株">#米国株</a><a href="index.html?tag=為替">#為替</a><a href="index.html?tag=FIRE・資産形成">#FIRE・資産形成</a></div>
+<div class="art-note"><b>この記事について</b>　特定の銘柄の売買を勧めるものではなく、公開資料の内容と「長期で何を見ればよいか」を整理した情報提供です。数値・時期は会社の開示資料に基づき、末尾の出典で確認できます。投資の判断はご自身の責任でお願いします。　この記事は、公開資料をもとにAIが作成しています。誤りに気づかれた場合は、support@fire-app.jpまでお知らせください。</div></div>
+
+    <h2>1. 円建ての成績は、「株」と「為替」の掛け算</h2>
+    <p>米国株やドル建ての資産を持つと、値動きは2つに分かれます。<b>①資産そのものの値動き</b>（ドル建て）と、<b>②ドルと円の交換比率の変化</b>（為替）です。円で見た成績は、この2つを掛け合わせたものです。</p>
+    <div class="tiles-key"><div class="tile key"><div class="tile-l">2024年のS&P500（ドル建て）</div><div class="tile-v">+23.3<small>%</small></div><div class="tile-n">年末の価格指数の変化</div></div><div class="tile key"><div class="tile-l">2024年のドル円</div><div class="tile-v">+11.3<small>%（円安）</small></div><div class="tile-n">1ドル141.0円 → 157.0円</div></div></div><div class="tiles tiles-sm"><div class="tile"><div class="tile-l">2024年の円建て</div><div class="tile-v">+37.3<small>%</small></div><div class="tile-n">（1＋0.233）×（1＋0.113）−1。<b>足し算の34.6%ではない</b></div></div></div>
+    <p class="art-fig">出典：株価データ（S&amp;P500の月次終値、ドル円の月次）。S&amp;P500は価格指数で、配当を含みません。</p>
+    <ul>
+      <li><b>円安</b>（ドル円の数字が大きくなる）：同じドル建ての資産が、円で見ると<b>増える</b>。<b>円高</b>：円で見ると<b>減る</b>。</li>
+      <li>株価が上がっても、円高が進めば、円建てでは小さくなる。逆に、株価が下がっても、円安が進めば、円建ての下げは小さくなる。</li>
+    </ul>
+
+    <h2>2. ドル円は、どれくらい動いてきたか</h2>
+    <figure class="fig"><div class="fig-title">ドル円の推移（月末、円）</div><svg viewBox="0 0 420 210" role="img" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="136.1" x2="368" y2="136.1" stroke="#e5e7eb" stroke-width="1"/><text x="374.0" y="139.6" font-size="10" text-anchor="start" fill="#6b7280" font-weight="500" >100</text><line x1="8" y1="86.8" x2="368" y2="86.8" stroke="#e5e7eb" stroke-width="1"/><text x="374.0" y="90.3" font-size="10" text-anchor="start" fill="#6b7280" font-weight="500" >125</text><line x1="8" y1="37.5" x2="368" y2="37.5" stroke="#e5e7eb" stroke-width="1"/><text x="374.0" y="41.0" font-size="10" text-anchor="start" fill="#6b7280" font-weight="500" >150</text><defs><linearGradient id="g23106" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ec4899" stop-opacity=".22"/><stop offset="1" stop-color="#ec4899" stop-opacity="0"/></linearGradient></defs><polygon points="8.0,184.0 8.0,67.4 9.2,70.1 10.4,71.2 11.6,79.9 12.8,88.7 14.0,97.6 15.2,97.1 16.4,98.9 17.6,93.1 18.8,91.9 20.0,91.7 21.2,99.3 22.4,96.9 23.6,100.5 24.8,100.6 26.0,99.0 27.2,98.1 28.4,97.3 29.6,95.6 30.8,103.3 32.0,113.9 33.2,116.4 34.4,116.7 35.6,121.5 36.8,124.9 38.0,118.3 39.2,127.8 40.4,115.7 41.6,117.4 42.8,118.6 44.0,113.7 45.2,118.1 46.4,116.3 47.6,124.8 48.8,130.4 50.0,131.2 51.2,129.0 52.4,127.2 53.6,122.1 54.8,127.0 56.0,119.6 57.2,114.7 58.4,111.1 59.6,115.1 60.8,109.6 62.0,103.7 63.2,97.2 64.4,100.4 65.6,102.0 66.8,105.0 68.0,101.1 69.2,109.2 70.4,111.4 71.6,107.6 72.8,107.5 74.0,101.9 75.2,100.6 76.4,103.0 77.6,105.2 78.8,98.6 80.0,95.2 81.2,99.2 82.4,101.0 83.6,98.0 84.8,93.2 86.0,90.5 87.2,99.8 88.4,105.0 89.6,106.9 90.8,105.8 92.0,112.9 93.2,113.2 94.4,123.8 95.6,128.7 96.8,136.4 98.0,128.4 99.2,125.4 100.4,124.1 101.6,120.7 102.8,119.5 104.0,124.2 105.2,139.2 106.4,145.3 107.6,154.6 108.8,156.0 110.0,140.7 111.2,138.2 112.4,138.7 113.6,145.4 114.8,143.4 116.0,146.7 117.2,150.2 118.4,156.1 119.6,155.2 120.8,163.3 122.0,150.1 123.2,155.4 124.4,158.1 125.6,148.9 126.8,148.3 128.0,153.5 129.2,159.0 130.4,162.9 131.6,166.7 132.8,168.2 134.0,172.3 135.2,167.2 136.4,172.7 137.6,171.5 138.8,172.4 140.0,169.4 141.2,172.6 142.4,173.9 143.6,174.2 144.8,180.1 146.0,182.1 147.2,182.0 148.4,184.0 149.6,179.6 150.8,180.2 152.0,182.8 153.2,174.7 154.4,170.0 155.6,174.9 156.8,177.6 158.0,176.0 159.2,179.3 160.4,178.5 161.6,179.6 162.8,176.2 164.0,171.4 165.2,163.8 166.4,153.9 167.6,151.3 168.8,147.4 170.0,140.4 171.2,134.0 172.4,137.4 173.6,140.1 174.8,139.8 176.0,140.4 177.2,139.1 178.4,131.4 179.6,126.4 180.8,130.7 182.0,132.0 183.2,130.4 184.4,131.1 185.6,132.5 186.8,133.3 188.0,130.5 189.2,128.0 190.4,117.6 191.6,118.0 192.8,99.0 194.0,97.8 195.2,101.7 196.4,97.5 197.6,96.7 198.8,98.7 200.0,89.2 201.2,91.4 202.4,88.7 203.6,94.2 204.8,97.0 206.0,95.5 207.2,91.1 208.4,95.8 209.6,94.1 210.8,109.2 212.0,111.8 213.2,123.6 214.4,114.8 215.6,130.7 216.8,131.5 218.0,130.5 219.2,133.8 220.4,127.1 221.6,111.5 222.8,102.8 224.0,109.2 225.2,111.0 226.4,112.9 227.6,113.9 228.8,114.8 230.0,112.5 231.2,115.4 232.4,115.5 233.6,110.5 234.8,110.5 236.0,112.5 237.2,111.1 238.4,118.9 239.6,121.5 240.8,123.8 242.0,118.2 243.2,119.0 244.4,115.5 245.6,114.5 246.8,114.4 248.0,109.2 249.2,110.4 250.4,109.7 251.6,115.8 252.8,118.4 254.0,114.7 255.2,114.7 256.4,113.1 257.6,117.7 258.8,120.9 260.0,119.3 261.2,123.4 262.4,120.5 263.6,118.8 264.8,117.5 266.0,118.6 267.2,118.6 268.4,120.1 269.6,120.3 270.8,123.1 272.0,120.8 273.2,121.2 274.4,126.9 275.6,125.2 276.8,125.0 278.0,127.2 279.2,128.1 280.4,130.0 281.6,126.9 282.8,123.3 284.0,115.8 285.2,118.6 286.4,116.6 287.6,115.4 288.8,117.1 290.0,116.5 291.2,112.6 292.4,108.9 293.6,108.9 294.8,106.4 296.0,106.0 297.2,105.4 298.4,92.7 299.6,77.6 300.8,81.3 302.0,64.0 303.2,70.6 304.4,59.7 305.6,48.5 306.8,41.8 308.0,59.7 309.2,74.8 310.4,76.0 311.6,64.5 312.8,70.7 314.0,64.5 315.2,57.7 316.4,47.8 317.6,55.7 318.8,45.2 320.0,38.8 321.2,39.3 322.4,43.4 323.6,55.2 324.8,42.7 326.0,36.2 327.2,34.9 328.4,25.1 329.6,23.8 330.8,16.1 332.0,32.3 333.2,45.1 334.4,51.8 335.6,31.2 336.8,38.0 338.0,23.7 339.2,29.4 340.4,37.5 341.6,38.3 342.8,52.7 344.0,49.3 345.2,48.3 346.4,39.0 347.6,43.4 348.8,40.3 350.0,29.8 351.2,25.4 352.4,24.9 353.6,28.2 354.8,26.0 356.0,18.1 357.2,17.4 358.4,19.2 359.6,14.0 360.8,17.4 362.0,17.6 363.2,22.9 364.4,22.6 365.6,18.7 366.8,17.1 368.0,15.9 368.0,184.0" fill="url(#g23106)"/><polyline points="8.0,67.4 9.2,70.1 10.4,71.2 11.6,79.9 12.8,88.7 14.0,97.6 15.2,97.1 16.4,98.9 17.6,93.1 18.8,91.9 20.0,91.7 21.2,99.3 22.4,96.9 23.6,100.5 24.8,100.6 26.0,99.0 27.2,98.1 28.4,97.3 29.6,95.6 30.8,103.3 32.0,113.9 33.2,116.4 34.4,116.7 35.6,121.5 36.8,124.9 38.0,118.3 39.2,127.8 40.4,115.7 41.6,117.4 42.8,118.6 44.0,113.7 45.2,118.1 46.4,116.3 47.6,124.8 48.8,130.4 50.0,131.2 51.2,129.0 52.4,127.2 53.6,122.1 54.8,127.0 56.0,119.6 57.2,114.7 58.4,111.1 59.6,115.1 60.8,109.6 62.0,103.7 63.2,97.2 64.4,100.4 65.6,102.0 66.8,105.0 68.0,101.1 69.2,109.2 70.4,111.4 71.6,107.6 72.8,107.5 74.0,101.9 75.2,100.6 76.4,103.0 77.6,105.2 78.8,98.6 80.0,95.2 81.2,99.2 82.4,101.0 83.6,98.0 84.8,93.2 86.0,90.5 87.2,99.8 88.4,105.0 89.6,106.9 90.8,105.8 92.0,112.9 93.2,113.2 94.4,123.8 95.6,128.7 96.8,136.4 98.0,128.4 99.2,125.4 100.4,124.1 101.6,120.7 102.8,119.5 104.0,124.2 105.2,139.2 106.4,145.3 107.6,154.6 108.8,156.0 110.0,140.7 111.2,138.2 112.4,138.7 113.6,145.4 114.8,143.4 116.0,146.7 117.2,150.2 118.4,156.1 119.6,155.2 120.8,163.3 122.0,150.1 123.2,155.4 124.4,158.1 125.6,148.9 126.8,148.3 128.0,153.5 129.2,159.0 130.4,162.9 131.6,166.7 132.8,168.2 134.0,172.3 135.2,167.2 136.4,172.7 137.6,171.5 138.8,172.4 140.0,169.4 141.2,172.6 142.4,173.9 143.6,174.2 144.8,180.1 146.0,182.1 147.2,182.0 148.4,184.0 149.6,179.6 150.8,180.2 152.0,182.8 153.2,174.7 154.4,170.0 155.6,174.9 156.8,177.6 158.0,176.0 159.2,179.3 160.4,178.5 161.6,179.6 162.8,176.2 164.0,171.4 165.2,163.8 166.4,153.9 167.6,151.3 168.8,147.4 170.0,140.4 171.2,134.0 172.4,137.4 173.6,140.1 174.8,139.8 176.0,140.4 177.2,139.1 178.4,131.4 179.6,126.4 180.8,130.7 182.0,132.0 183.2,130.4 184.4,131.1 185.6,132.5 186.8,133.3 188.0,130.5 189.2,128.0 190.4,117.6 191.6,118.0 192.8,99.0 194.0,97.8 195.2,101.7 196.4,97.5 197.6,96.7 198.8,98.7 200.0,89.2 201.2,91.4 202.4,88.7 203.6,94.2 204.8,97.0 206.0,95.5 207.2,91.1 208.4,95.8 209.6,94.1 210.8,109.2 212.0,111.8 213.2,123.6 214.4,114.8 215.6,130.7 216.8,131.5 218.0,130.5 219.2,133.8 220.4,127.1 221.6,111.5 222.8,102.8 224.0,109.2 225.2,111.0 226.4,112.9 227.6,113.9 228.8,114.8 230.0,112.5 231.2,115.4 232.4,115.5 233.6,110.5 234.8,110.5 236.0,112.5 237.2,111.1 238.4,118.9 239.6,121.5 240.8,123.8 242.0,118.2 243.2,119.0 244.4,115.5 245.6,114.5 246.8,114.4 248.0,109.2 249.2,110.4 250.4,109.7 251.6,115.8 252.8,118.4 254.0,114.7 255.2,114.7 256.4,113.1 257.6,117.7 258.8,120.9 260.0,119.3 261.2,123.4 262.4,120.5 263.6,118.8 264.8,117.5 266.0,118.6 267.2,118.6 268.4,120.1 269.6,120.3 270.8,123.1 272.0,120.8 273.2,121.2 274.4,126.9 275.6,125.2 276.8,125.0 278.0,127.2 279.2,128.1 280.4,130.0 281.6,126.9 282.8,123.3 284.0,115.8 285.2,118.6 286.4,116.6 287.6,115.4 288.8,117.1 290.0,116.5 291.2,112.6 292.4,108.9 293.6,108.9 294.8,106.4 296.0,106.0 297.2,105.4 298.4,92.7 299.6,77.6 300.8,81.3 302.0,64.0 303.2,70.6 304.4,59.7 305.6,48.5 306.8,41.8 308.0,59.7 309.2,74.8 310.4,76.0 311.6,64.5 312.8,70.7 314.0,64.5 315.2,57.7 316.4,47.8 317.6,55.7 318.8,45.2 320.0,38.8 321.2,39.3 322.4,43.4 323.6,55.2 324.8,42.7 326.0,36.2 327.2,34.9 328.4,25.1 329.6,23.8 330.8,16.1 332.0,32.3 333.2,45.1 334.4,51.8 335.6,31.2 336.8,38.0 338.0,23.7 339.2,29.4 340.4,37.5 341.6,38.3 342.8,52.7 344.0,49.3 345.2,48.3 346.4,39.0 347.6,43.4 348.8,40.3 350.0,29.8 351.2,25.4 352.4,24.9 353.6,28.2 354.8,26.0 356.0,18.1 357.2,17.4 358.4,19.2 359.6,14.0 360.8,17.4 362.0,17.6 363.2,22.9 364.4,22.6 365.6,18.7 366.8,17.1 368.0,15.9" fill="none" stroke="#ec4899" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="368.0" cy="15.9" r="3.4" fill="#111827"/><text x="8.0" y="202.0" font-size="10" text-anchor="start" fill="#6b7280" font-weight="500" >2002</text><text x="368.0" y="202.0" font-size="10" text-anchor="end" fill="#6b7280" font-weight="500" >2026</text></svg><figcaption>出典：株価データ（為替、月次）。1ドルが何円か。<b>数字が大きいほど円安</b>。この期間の最安値（円高）は2011年10月の75.7円、最高値（円安）は2026年6月の161.9円。直近（2026年12月）は161.0円。</figcaption></figure>
+    <p>この期間（2002年〜2026年12月）に、1ドルは約76円から約162円の間を動きました。年末の値で見た<b>1年の変化は、平均して約7.9%</b>（絶対値の平均）。S&amp;P500の1年の騰落率（約16.3%）の、約48%の大きさです。</p>
+
+    <h2>3. 年ごとの「為替の影響」：プラスもマイナスも、同じくらい</h2>
+    <figure class="fig"><div class="fig-title">為替の影響（円建て − ドル建て、%ポイント）</div><svg viewBox="0 0 420 225" role="img" xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="137.3" x2="410" y2="137.3" stroke="#e5e7eb" stroke-width="1.2"/><rect x="17.5" y="22.0" width="18.3" height="115.3" rx="3" fill="#ec4899"/><text x="26.7" y="16.0" font-size="11" text-anchor="middle" fill="#111827" font-weight="700" >+15</text><text x="26.7" y="215.0" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="500" >&#x27;14</text><rect x="50.8" y="131.3" width="18.3" height="6.0" rx="3" fill="#ec4899"/><text x="60.0" y="125.3" font-size="11" text-anchor="middle" fill="#111827" font-weight="700" >+1</text><text x="60.0" y="215.0" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="500" >&#x27;15</text><rect x="84.2" y="137.3" width="18.3" height="24.0" rx="3" fill="#64748b"/><text x="93.3" y="174.3" font-size="11" text-anchor="middle" fill="#111827" font-weight="700" >-3</text><text x="93.3" y="215.0" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="500" >&#x27;16</text><rect x="117.5" y="137.3" width="18.3" height="32.2" rx="3" fill="#64748b"/><text x="126.7" y="182.5" font-size="11" text-anchor="middle" fill="#111827" font-weight="700" >-4</text><text x="126.7" y="215.0" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="500" >&#x27;17</text><rect x="150.8" y="137.3" width="18.3" height="15.0" rx="3" fill="#64748b"/><text x="160.0" y="165.3" font-size="11" text-anchor="middle" fill="#111827" font-weight="700" >-2</text><text x="160.0" y="215.0" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="500" >&#x27;18</text><rect x="184.2" y="137.3" width="18.3" height="12.7" rx="3" fill="#64748b"/><text x="193.3" y="163.1" font-size="11" text-anchor="middle" fill="#111827" font-weight="700" >-2</text><text x="193.3" y="215.0" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="500" >&#x27;19</text><rect x="217.5" y="137.3" width="18.3" height="45.7" rx="3" fill="#64748b"/><text x="226.7" y="196.0" font-size="11" text-anchor="middle" fill="#111827" font-weight="700" >-6</text><text x="226.7" y="215.0" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="500" >&#x27;20</text><rect x="250.8" y="27.2" width="18.3" height="110.1" rx="3" fill="#ec4899"/><text x="260.0" y="21.2" font-size="11" text-anchor="middle" fill="#111827" font-weight="700" >+15</text><text x="260.0" y="215.0" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="500" >&#x27;21</text><rect x="284.2" y="53.5" width="18.3" height="83.9" rx="3" fill="#ec4899"/><text x="293.3" y="47.5" font-size="11" text-anchor="middle" fill="#111827" font-weight="700" >+11</text><text x="293.3" y="215.0" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="500" >&#x27;22</text><rect x="317.5" y="66.9" width="18.3" height="70.4" rx="3" fill="#ec4899"/><text x="326.7" y="60.9" font-size="11" text-anchor="middle" fill="#111827" font-weight="700" >+9</text><text x="326.7" y="215.0" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="500" >&#x27;23</text><rect x="350.8" y="32.5" width="18.3" height="104.8" rx="3" fill="#ec4899"/><text x="360.0" y="26.5" font-size="11" text-anchor="middle" fill="#111827" font-weight="700" >+14</text><text x="360.0" y="215.0" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="500" >&#x27;24</text><rect x="384.2" y="137.3" width="18.3" height="3.0" rx="3" fill="#64748b"/><text x="393.3" y="153.3" font-size="11" text-anchor="middle" fill="#111827" font-weight="700" >0</text><text x="393.3" y="215.0" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="500" >&#x27;25</text></svg><figcaption>出典：株価データ（S&P500の月次終値、ドル円の月次）。各年末の値で計算した、<b>円建ての騰落率からドル建ての騰落率を引いた差</b>。S&P500は価格指数（配当を含まない）。2003〜2025年の23年のうち、<b>為替がプラスだった年は11年、マイナスの年は12年</b>。1年あたりの影響は、平均で約8.6ポイントでした。</figcaption></figure>
+    <ul>
+      <li>直近12年の棒グラフ。<b>2013年（+29ポイント）のように、大きく押し上げた年</b>も、<b>2010年（-14ポイント）のように、大きく押し下げた年</b>もあります（グラフは直近12年分。2007年・2010年・2013年は、下の表にも載せています）。</li>
+      <li>方向は一定ではありません。<b>「円安が続くから有利」「円高になるから不利」と、前提にできるものではない</b>、というのが、この23年の数字からいえることです。</li>
+    </ul>
+    <p>為替の影響が大きかった年の例です。</p>
+    <div class="tbl-wrap"><table class="art-table ms"><thead><tr><th>年</th><th>ドル建て</th><th>為替</th><th>円建て</th></tr></thead><tbody><tr><td data-label="年"><span class="tv">2007</span></td><td class="num" data-label="ドル建て"><span class="tv">+3.5%</span></td><td class="num" data-label="為替"><span class="tv">-6.2%</span></td><td class="num" data-label="円建て"><span class="tv"><b>-2.9%</b></span></td></tr><tr><td data-label="年"><span class="tv">2010</span></td><td class="num" data-label="ドル建て"><span class="tv">+12.8%</span></td><td class="num" data-label="為替"><span class="tv">-12.3%</span></td><td class="num" data-label="円建て"><span class="tv"><b>-1.1%</b></span></td></tr><tr><td data-label="年"><span class="tv">2013</span></td><td class="num" data-label="ドル建て"><span class="tv">+29.6%</span></td><td class="num" data-label="為替"><span class="tv">+22.1%</span></td><td class="num" data-label="円建て"><span class="tv"><b>+58.2%</b></span></td></tr><tr><td data-label="年"><span class="tv">2024</span></td><td class="num" data-label="ドル建て"><span class="tv">+23.3%</span></td><td class="num" data-label="為替"><span class="tv">+11.3%</span></td><td class="num" data-label="円建て"><span class="tv"><b>+37.3%</b></span></td></tr></tbody></table></div>
+    <p class="art-fig">出典：同上。2007年と2010年は、ドル建てがプラスなのに、円建てはマイナス。2013年・2024年は、為替が上乗せした年。</p>
+
+    <h2>4. 株が下がる年は、円高が重なるのか</h2>
+    <p>ドル建てがマイナスだった年に、為替はどう動いたかを並べます。</p>
+    <div class="tbl-wrap"><table class="art-table ms"><thead><tr><th>年</th><th>ドル建て</th><th>為替</th><th>円建て</th><th>為替の影響</th></tr></thead><tbody><tr><td data-label="年"><span class="tv">2008</span></td><td class="num" data-label="ドル建て"><span class="tv">-38.5%</span></td><td class="num" data-label="為替"><span class="tv">-18.8%</span></td><td class="num" data-label="円建て"><span class="tv"><b>-50.1%</b></span></td><td data-label="為替の影響"><span class="tv">円高で悪化</span></td></tr><tr><td data-label="年"><span class="tv">2011</span></td><td class="num" data-label="ドル建て"><span class="tv">0.0%</span></td><td class="num" data-label="為替"><span class="tv">-4.7%</span></td><td class="num" data-label="円建て"><span class="tv"><b>-4.7%</b></span></td><td data-label="為替の影響"><span class="tv">円高で悪化</span></td></tr><tr><td data-label="年"><span class="tv">2015</span></td><td class="num" data-label="ドル建て"><span class="tv">-0.7%</span></td><td class="num" data-label="為替"><span class="tv">+0.8%</span></td><td class="num" data-label="円建て"><span class="tv"><b>+0.1%</b></span></td><td data-label="為替の影響"><span class="tv">ほぼなし</span></td></tr><tr><td data-label="年"><span class="tv">2018</span></td><td class="num" data-label="ドル建て"><span class="tv">-6.2%</span></td><td class="num" data-label="為替"><span class="tv">-2.1%</span></td><td class="num" data-label="円建て"><span class="tv"><b>-8.2%</b></span></td><td data-label="為替の影響"><span class="tv">円高で悪化</span></td></tr><tr><td data-label="年"><span class="tv">2022</span></td><td class="num" data-label="ドル建て"><span class="tv">-19.4%</span></td><td class="num" data-label="為替"><span class="tv">+13.9%</span></td><td class="num" data-label="円建て"><span class="tv"><b>-8.2%</b></span></td><td data-label="為替の影響"><span class="tv">円安で緩和</span></td></tr></tbody></table></div>
+    <p class="art-fig">出典：同上。「ドル建て」が0%以下だった年。2011年は、ドル建てがほぼ0%。</p>
+    <ul>
+      <li>2008年は、−38.5%が、円高（−18.8%）で<b>−50.1%</b>に拡大。2018年も、円高で拡大しました。</li>
+      <li>一方、2022年は、円安（+13.9%）が下落を和らげ、−19.4%が<b>−8.2%</b>で済みました。</li>
+      <li>株の騰落率と為替の変化の、23年の相関係数は<b>+0.33</b>です（株が上がる年は円安になりやすい、という弱い傾向）。ただし、データは23年分のため、<b>参考程度</b>で、株が下がる年に必ず円高になるとはいえません。</li>
+    </ul>
+
+    <h2>5. 期間を長くすると、為替は何を変えるか</h2>
+    <figure class="fig"><div class="fig-title">期間ごとの、S&amp;P500の増え方（倍）</div><svg viewBox="0 0 420 240" role="img" xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="196.0" x2="410" y2="196.0" stroke="#e5e7eb"/><rect x="14.7" y="83.5" width="40.0" height="112.5" rx="3" fill="#94a3b8"/><text x="34.7" y="78.5" font-size="9.5" text-anchor="middle" fill="#111827" font-weight="700" >5.12</text><rect x="56.7" y="166.3" width="40.0" height="29.7" rx="3" fill="#cbd5e1"/><text x="76.7" y="161.3" font-size="9.5" text-anchor="middle" fill="#111827" font-weight="700" >1.35</text><rect x="98.7" y="44.0" width="40.0" height="152.0" rx="3" fill="#ec4899"/><text x="118.7" y="39.0" font-size="9.5" text-anchor="middle" fill="#111827" font-weight="700" >6.92</text><text x="76.7" y="230.0" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="500" >20年</text><text x="76.7" y="242.5" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="500" >（2006年末〜）</text><rect x="148.0" y="124.8" width="40.0" height="71.2" rx="3" fill="#94a3b8"/><text x="168.0" y="119.8" font-size="9.5" text-anchor="middle" fill="#111827" font-weight="700" >3.24</text><rect x="190.0" y="165.7" width="40.0" height="30.3" rx="3" fill="#cbd5e1"/><text x="210.0" y="160.7" font-size="9.5" text-anchor="middle" fill="#111827" font-weight="700" >1.38</text><rect x="232.0" y="98.0" width="40.0" height="98.0" rx="3" fill="#ec4899"/><text x="252.0" y="93.0" font-size="9.5" text-anchor="middle" fill="#111827" font-weight="700" >4.46</text><text x="210.0" y="230.0" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="500" >10年</text><text x="210.0" y="242.5" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="500" >（2016年末〜）</text><rect x="281.3" y="162.6" width="40.0" height="33.4" rx="3" fill="#94a3b8"/><text x="301.3" y="157.6" font-size="9.5" text-anchor="middle" fill="#111827" font-weight="700" >1.52</text><rect x="323.3" y="165.2" width="40.0" height="30.8" rx="3" fill="#cbd5e1"/><text x="343.3" y="160.2" font-size="9.5" text-anchor="middle" fill="#111827" font-weight="700" >1.40</text><rect x="365.3" y="149.2" width="40.0" height="46.8" rx="3" fill="#ec4899"/><text x="385.3" y="144.2" font-size="9.5" text-anchor="middle" fill="#111827" font-weight="700" >2.13</text><text x="343.3" y="230.0" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="500" >5年</text><text x="343.3" y="242.5" font-size="10.5" text-anchor="middle" fill="#6b7280" font-weight="500" >（2021年末〜）</text><rect x="10" y="4" width="9" height="9" rx="2" fill="#94a3b8"/><text x="23.0" y="12.5" font-size="10" text-anchor="start" fill="#6b7280" font-weight="600" >ドル建て</text><rect x="84" y="4" width="9" height="9" rx="2" fill="#cbd5e1"/><text x="97.0" y="12.5" font-size="10" text-anchor="start" fill="#6b7280" font-weight="600" >為替</text><rect x="136" y="4" width="9" height="9" rx="2" fill="#ec4899"/><text x="149.0" y="12.5" font-size="10" text-anchor="start" fill="#6b7280" font-weight="600" >円建て</text></svg><figcaption>出典：株価データ。各期間の始点は年末、終点は2026年12月8日。S&P500（価格指数）の<b>倍率</b>。円建て＝ドル建て×為替（5.12×1.35≒6.92）。<b>どの期間でも、増え方の大部分は株価で、為替は1.35〜1.40倍</b>でした。</figcaption></figure>
+    <ul>
+      <li>20年（2006年末〜2026年12月8日）で、S&amp;P500は<b>ドル建て5.12倍、円建て6.92倍</b>。ドル円は、約119円から約161円で、<b>1.35倍の円安</b>でした。</li>
+      <li>起点が違えば、為替の寄与も違います。たとえば、2011年末（77.7円）を起点にすれば、2026年12月（161.0円）までの円安は<b>2.07倍</b>で、上の1.35倍よりずっと大きく見えます。<b>「円安で増えた」という数字は、起点で決まる</b>面があります。</li>
+    </ul>
+
+    <h2>6. 限界と、注意</h2>
+    <ul>
+      <li>この記事の「円建て」は、<b>月次の為替レートと、価格指数</b>で計算した理論値です。実際の取引では、<b>為替手数料やスプレッド</b>（買値と売値の差）、配当、税金がかかります。</li>
+      <li><b>為替ヘッジ</b>は、為替の影響を小さくする仕組みです。ただし、ヘッジにはコストがかかります。その大きさは、この記事では扱いません。</li>
+      <li>円安は、外貨建て資産の円での評価額を増やしますが、<b>海外のものを円で買う値段も上げます</b>。生活費の、どれくらいが輸入に関わるかで、受け止めは変わります。</li>
+      <li>この記事は、為替の予想をしません。今後の円安・円高を、前提にすることもしません。</li>
+    </ul>
+
+    <h2>7. 長期投資家は、どう受け止めるか</h2>
+    <ul>
+      <li><b>円建ての成績は、2つに分けて見る。</b>株が上がったのか、円安だったのか。分けると、次の年の見え方が変わる。</li>
+      <li><b>為替は、年単位では大きく、長期では相対的に小さい。</b>1年の数字で、判断を急がない。</li>
+      <li><b>「いつ始めたか」で、為替の寄与は変わる。</b>過去の円建ての成績は、起点の為替を含んでいる。</li>
+      <li><b>自分の円での生活費と、資産の通貨の関係を考える。</b>将来、円で使うお金が多いのか、外貨で使うお金があるのか、による。</li>
+    </ul>
+    <div class="art-note">この記事は、特定の資産の売買や、為替ヘッジの有無を勧めるものではありません。過去の為替や株価は、将来を約束するものではありません。為替の方向を予想するものでもありません。</div>
+
+    <div class="art-fine">
+      <p>※ S&amp;P500は価格指数（配当を含みません）。年末の値は、各年12月の月次終値（2026年は12月8日時点）。ドル円も同様です。</p>
+      <p>※ 円建ての騰落率は、（S&amp;P500×ドル円）の年末値の変化から計算しました。実際の為替手数料・スプレッド・税金・配当は含みません。</p>
+      <p>※ 倍率・騰落率は、丸めにより、掛け算の結果と最後の桁が合わない場合があります。相関係数は、2003〜2025年の23個の年次データの、単純な相関係数です。</p>
+    </div>
+
+    <div class="art-cta">
+  <h3>FIREまで、あと何年かを予測する</h3>
+  <p>楽観・中立・悲観の3つのシナリオと、あなたの実績ベースのシナリオで、FIREの到達年齢を比較できます。</p>
+  <div class="cta-btns"><a class="btn" href="../features.html#simulation">到達予測を見る</a></div>
+</div>
+<p class="art-sns">最新の記事は、<a href="https://x.com/FIRE_app_jp" target="_blank" rel="noopener me">X</a>と<a href="https://www.threads.com/@fire_app_jp" target="_blank" rel="noopener me">Threads</a>でお知らせしています。</p>
+    <h2>出典</h2><ul class="src-list"><li>株価データ（S&P500・ドル円、月次）</li></ul>
+    <h2>更新履歴</h2>
+    <ul class="src-list"><li>2026年12月9日　初版</li></ul>
+    <div class="related-links rel-articles"><h3>関連記事</h3><div class="related-grid col"><a href="real-return-cash-vs-investing.html">現金と投資を、「実質」で比べる｜物価で割り戻した、2015年からの結果</a><a href="world-vs-us.html">全世界株と米国株の比較｜長期投資家の目線</a><a href="prepay-vs-invest.html">繰り上げ返済と投資の早見表｜借入金利と運用利回りで、どちらが有利か</a></div></div>
+    <div class="related-links"><h3>Related</h3><div class="related-grid"><a href="index.html">コラム一覧</a><a href="../index.html">みんなでFIREについて</a><a href="../disclaimer.html">免責事項</a></div></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-icon">
+            <svg viewBox="0 0 120 143" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M55.2859 1.95262C57.8894 -0.650873 62.1105 -0.650875 64.714 1.95262C67.3175 4.55612 67.3175 8.77722 64.714 11.3807L50.5719 25.5228L60 34.9509L74.1421 20.8088C76.7456 18.2053 80.9667 18.2053 83.5702 20.8088C86.1737 23.4123 86.1737 27.6334 83.5702 30.2369L69.4281 44.379L83.5702 58.5212C96.5877 71.5386 96.5877 92.6441 83.5702 105.662C70.5527 118.679 49.4472 118.679 36.4297 105.662C23.4123 92.6441 23.4123 71.5386 36.4297 58.5212C39.0332 55.9177 43.2543 55.9177 45.8578 58.5212C48.4613 61.1247 48.4613 65.3458 45.8578 67.9493C38.0473 75.7597 38.0473 88.423 45.8578 96.2335C53.6683 104.044 66.3316 104.044 74.1421 96.2335C81.9526 88.423 81.9526 75.7597 74.1421 67.9493L41.1438 34.9509L27.0017 49.0931C8.77719 67.3175 8.77719 96.8652 27.0017 115.09C45.2261 133.314 74.7738 133.314 92.9983 115.09C111.223 96.8652 111.223 67.3175 92.9983 49.0931C90.3948 46.4896 90.3948 42.2685 92.9983 39.665C95.6018 37.0615 99.8229 37.0615 102.426 39.665C125.858 63.0964 125.858 101.086 102.426 124.518C78.9949 147.949 41.005 147.949 17.5736 124.518C-5.85789 101.086 -5.85789 63.0964 17.5736 39.665L55.2859 1.95262Z" fill="url(#logoGradFooterPriv)"/>
+              <defs><linearGradient id="logoGradFooterPriv" x1="-1.35284" y1="144.239" x2="79.6472" y2="-42.2614" gradientUnits="userSpaceOnUse"><stop stop-color="#FF6B9D"/><stop offset="0.38" stop-color="#E91E63"/><stop offset="0.72" stop-color="#9C27B0"/><stop offset="1" stop-color="#6A1B9A"/></linearGradient></defs>
+            </svg>
+          </div>
+          <span class="logo-text">みんなで<span class="grad-text">FIRE</span></span>
+        </div>
+        <p>Financial Independence, within REach.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-head">プロダクト</div>
+        <ul>
+          <li><a href="../index.html">トップ</a></li><li><a href="../features.html">機能紹介</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-head">コンテンツ</div>
+        <ul>
+          <li><a href="index.html">コラム一覧</a></li><li><a href="https://x.com/FIRE_app_jp" target="_blank" rel="noopener me">X</a></li><li><a href="https://www.threads.com/@fire_app_jp" target="_blank" rel="noopener me">Threads</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-head">法的情報</div>
+        <ul>
+          <li><a href="../terms.html">利用規約</a></li>
+          <li><a href="../privacy.html">プライバシーポリシー</a></li>
+          <li><a href="../disclaimer.html">免責事項</a></li>
+          <li><a href="../about.html">運営者情報</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 みんなでFIRE · 投資にはリスクが伴います。本サービスは投資助言・代理業ではありません。</div>
+  </div>
+</footer>
+</body>
+</html>
